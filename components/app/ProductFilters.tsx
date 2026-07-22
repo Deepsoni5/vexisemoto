@@ -14,24 +14,19 @@ import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Slider } from "@/components/ui/slider";
-import { COLORS, MATERIALS, SORT_OPTIONS } from "@/lib/constants/filters";
-import type { ALL_CATEGORIES_QUERYResult } from "@/sanity.types";
+import { COLORS, SORT_OPTIONS } from "@/lib/constants/filters";
 
-interface ProductFiltersProps {
-  categories: ALL_CATEGORIES_QUERYResult;
-}
+interface ProductFiltersProps {}
 
-export function ProductFilters({ categories }: ProductFiltersProps) {
+export function ProductFilters() {
   const router = useRouter();
   const searchParams = useSearchParams();
 
   const currentSearch = searchParams.get("q") ?? "";
-  const currentCategory = searchParams.get("category") ?? "";
   const currentColor = searchParams.get("color") ?? "";
-  const currentMaterial = searchParams.get("material") ?? "";
   const currentSort = searchParams.get("sort") ?? "name";
   const urlMinPrice = Number(searchParams.get("minPrice")) || 0;
-  const urlMaxPrice = Number(searchParams.get("maxPrice")) || 5000;
+  const urlMaxPrice = Number(searchParams.get("maxPrice")) || 100000;
   const currentInStock = searchParams.get("inStock") === "true";
 
   // Local state for price range (for smooth slider dragging)
@@ -47,26 +42,20 @@ export function ProductFilters({ categories }: ProductFiltersProps) {
 
   // Check which filters are active
   const isSearchActive = !!currentSearch;
-  const isCategoryActive = !!currentCategory;
   const isColorActive = !!currentColor;
-  const isMaterialActive = !!currentMaterial;
-  const isPriceActive = urlMinPrice > 0 || urlMaxPrice < 5000;
+  const isPriceActive = urlMinPrice > 0 || urlMaxPrice < 100000;
   const isInStockActive = currentInStock;
 
   const hasActiveFilters =
     isSearchActive ||
-    isCategoryActive ||
     isColorActive ||
-    isMaterialActive ||
     isPriceActive ||
     isInStockActive;
 
   // Count active filters
   const activeFilterCount = [
     isSearchActive,
-    isCategoryActive,
     isColorActive,
-    isMaterialActive,
     isPriceActive,
     isInStockActive,
   ].filter(Boolean).length;
@@ -189,37 +178,6 @@ export function ProductFilters({ categories }: ProductFiltersProps) {
         </form>
       </div>
 
-      {/* Category */}
-      <div>
-        <FilterLabel isActive={isCategoryActive} filterKey="category">
-          Category
-        </FilterLabel>
-        <Select
-          value={currentCategory || "all"}
-          onValueChange={(value) =>
-            updateParams({ category: value === "all" ? null : value })
-          }
-        >
-          <SelectTrigger
-            className={
-              isCategoryActive
-                ? "border-amber-500 ring-1 ring-amber-500 dark:border-amber-400 dark:ring-amber-400"
-                : ""
-            }
-          >
-            <SelectValue placeholder="All Categories" />
-          </SelectTrigger>
-          <SelectContent>
-            <SelectItem value="all">All Categories</SelectItem>
-            {categories.map((category) => (
-              <SelectItem key={category._id} value={category.slug ?? ""}>
-                {category.title}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
-      </div>
-
       {/* Color */}
       <div>
         <FilterLabel isActive={isColorActive} filterKey="color">
@@ -251,52 +209,21 @@ export function ProductFilters({ categories }: ProductFiltersProps) {
         </Select>
       </div>
 
-      {/* Material */}
-      <div>
-        <FilterLabel isActive={isMaterialActive} filterKey="material">
-          Material
-        </FilterLabel>
-        <Select
-          value={currentMaterial || "all"}
-          onValueChange={(value) =>
-            updateParams({ material: value === "all" ? null : value })
-          }
-        >
-          <SelectTrigger
-            className={
-              isMaterialActive
-                ? "border-amber-500 ring-1 ring-amber-500 dark:border-amber-400 dark:ring-amber-400"
-                : ""
-            }
-          >
-            <SelectValue placeholder="All Materials" />
-          </SelectTrigger>
-          <SelectContent>
-            <SelectItem value="all">All Materials</SelectItem>
-            {MATERIALS.map((material) => (
-              <SelectItem key={material.value} value={material.value}>
-                {material.label}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
-      </div>
-
       {/* Price Range */}
       <div>
         <FilterLabel isActive={isPriceActive} filterKey="price">
-          Price Range: £{priceRange[0]} - £{priceRange[1]}
+          Price Range: Rs {priceRange[0]} - Rs {priceRange[1]}
         </FilterLabel>
         <Slider
           min={0}
-          max={5000}
-          step={100}
+          max={100000}
+          step={1000}
           value={priceRange}
           onValueChange={(value) => setPriceRange(value as [number, number])}
           onValueCommit={([min, max]) =>
             updateParams({
               minPrice: min > 0 ? min : null,
-              maxPrice: max < 5000 ? max : null,
+              maxPrice: max < 100000 ? max : null,
             })
           }
           className={`mt-4 ${isPriceActive ? "[&_[role=slider]]:border-amber-500 [&_[role=slider]]:ring-amber-500" : ""}`}

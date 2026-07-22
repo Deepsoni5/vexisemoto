@@ -1,6 +1,6 @@
 import { PackageIcon } from "@sanity/icons";
 import { defineField, defineType } from "sanity";
-import { MATERIALS_SANITY_LIST, COLORS_SANITY_LIST } from "@/lib/constants/filters";
+import { COLORS_SANITY_LIST } from "@/lib/constants/filters";
 
 export const productType = defineType({
   name: "product",
@@ -42,27 +42,26 @@ export const productType = defineType({
       name: "price",
       type: "number",
       group: "details",
-      description: "Price in GBP (e.g., 599.99)",
+      description: "Price in Rs (e.g., 59999)",
       validation: (rule) => [
         rule.required().error("Price is required"),
         rule.positive().error("Price must be a positive number"),
       ],
     }),
     defineField({
-      name: "category",
-      type: "reference",
-      to: [{ type: "category" }],
+      name: "rangeKm",
+      type: "number",
       group: "details",
-      validation: (rule) => [rule.required().error("Category is required")],
+      description: "Range in KM (e.g., 100)",
+      validation: (rule) => [
+        rule.positive().error("Range must be a positive number"),
+      ],
     }),
     defineField({
-      name: "material",
+      name: "batteryType",
       type: "string",
       group: "details",
-      options: {
-        list: MATERIALS_SANITY_LIST,
-        layout: "radio",
-      },
+      description: "Battery type (e.g., Lithium-ion)",
     }),
     defineField({
       name: "color",
@@ -72,12 +71,6 @@ export const productType = defineType({
         list: COLORS_SANITY_LIST,
         layout: "radio",
       },
-    }),
-    defineField({
-      name: "dimensions",
-      type: "string",
-      group: "details",
-      description: 'e.g., "120cm x 80cm x 75cm"',
     }),
     defineField({
       name: "images",
@@ -113,25 +106,17 @@ export const productType = defineType({
       initialValue: false,
       description: "Show on homepage and promotions",
     }),
-    defineField({
-      name: "assemblyRequired",
-      type: "boolean",
-      group: "inventory",
-      initialValue: false,
-      description: "Does this product require assembly?",
-    }),
   ],
   preview: {
     select: {
       title: "name",
-      subtitle: "category.title",
       media: "images.0",
       price: "price",
     },
-    prepare({ title, subtitle, media, price }) {
+    prepare({ title, media, price }) {
       return {
         title,
-        subtitle: `${subtitle ? subtitle + " • " : ""}£${price ?? 0}`,
+        subtitle: `Rs ${price ?? 0}`,
         media,
       };
     },

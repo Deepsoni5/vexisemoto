@@ -1,10 +1,10 @@
 import { PackageSearch } from "lucide-react";
 import { ProductCard } from "./ProductCard";
 import { EmptyState } from "@/components/ui/empty-state";
-import type { FILTER_PRODUCTS_BY_NAME_QUERYResult } from "@/sanity.types";
+import type { ALL_PRODUCTS_QUERYResult } from "@/sanity.types";
 
 interface ProductGridProps {
-  products: FILTER_PRODUCTS_BY_NAME_QUERYResult;
+  products: ALL_PRODUCTS_QUERYResult;
 }
 
 export function ProductGrid({ products }: ProductGridProps) {
@@ -14,7 +14,7 @@ export function ProductGrid({ products }: ProductGridProps) {
         <EmptyState
           icon={PackageSearch}
           title="No products found"
-          description="Try adjusting your search or filters to find what you're looking for"
+          description="Check back soon for new products!"
           size="lg"
         />
       </div>

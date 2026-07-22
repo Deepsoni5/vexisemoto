@@ -8,14 +8,14 @@ export function cn(...inputs: ClassValue[]) {
 /**
  * Format a price amount with currency symbol
  * @param amount - The price amount (can be null/undefined)
- * @param currency - Currency symbol (default: "£")
- * @returns Formatted price string (e.g., "£599.99")
+ * @param currency - Currency symbol (default: "Rs ")
+ * @returns Formatted price string (e.g., "Rs 59999")
  */
 export function formatPrice(
   amount: number | null | undefined,
-  currency = "£"
+  currency = "Rs "
 ): string {
-  return `${currency}${(amount ?? 0).toFixed(2)}`;
+  return `${currency}${(amount ?? 0).toFixed(0)}`;
 }
 
 type DateFormatOption = "short" | "long" | "datetime";

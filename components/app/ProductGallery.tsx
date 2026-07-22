@@ -19,7 +19,7 @@ export function ProductGallery({ images, productName }: ProductGalleryProps) {
 
   if (!images || images.length === 0) {
     return (
-      <div className="flex aspect-square items-center justify-center rounded-lg bg-zinc-100 dark:bg-zinc-800">
+      <div className="flex aspect-square items-center justify-center rounded-2xl bg-zinc-100 dark:bg-zinc-800">
         <span className="text-zinc-400">No images available</span>
       </div>
     );
@@ -28,55 +28,59 @@ export function ProductGallery({ images, productName }: ProductGalleryProps) {
   const selectedImage = images[selectedIndex];
 
   return (
-    <div className="space-y-4">
+    <div className="flex flex-col gap-3">
       {/* Main Image */}
-      <div className="relative aspect-square overflow-hidden rounded-lg bg-zinc-100 dark:bg-zinc-800">
+      <div className="relative overflow-hidden rounded-2xl shadow-lg">
         {selectedImage?.asset?.url ? (
-          <Image
-            src={selectedImage.asset.url}
-            alt={productName ?? "Product image"}
-            fill
-            className="object-contain"
-            sizes="(max-width: 1024px) 100vw, 50vw"
-            priority
-          />
+          <>
+            <Image
+              src={selectedImage.asset.url}
+              alt={productName ?? "Product image"}
+              width={1200}
+              height={800}
+              className="w-full h-auto transition-all duration-300"
+              sizes="(max-width: 1024px) 100vw, 50vw"
+              priority
+            />
+            {images.length > 1 && (
+              <div className="absolute bottom-3 right-3 rounded-full bg-black/50 px-2.5 py-1 text-xs text-white backdrop-blur-sm">
+                {selectedIndex + 1} / {images.length}
+              </div>
+            )}
+          </>
         ) : (
-          <div className="flex h-full items-center justify-center text-zinc-400">
+          <div className="flex h-48 items-center justify-center rounded-2xl bg-zinc-100 text-zinc-400 dark:bg-zinc-800">
             No image
           </div>
         )}
       </div>
 
-      {/* Thumbnail Grid */}
+      {/* Thumbnails */}
       {images.length > 1 && (
-        <div className="grid grid-cols-4 gap-2 sm:grid-cols-5 md:grid-cols-6">
+        <div className="flex gap-2 overflow-x-auto pb-1">
           {images.map((image, index) => (
             <button
               key={image._key}
               type="button"
               onClick={() => setSelectedIndex(index)}
               aria-label={`View image ${index + 1}`}
-              aria-pressed={selectedIndex === index}
               className={cn(
-                "relative aspect-square overflow-hidden rounded-md bg-zinc-100 transition-all dark:bg-zinc-800",
+                "relative h-16 w-16 shrink-0 overflow-hidden rounded-xl border-2 bg-zinc-100 transition-all duration-200 dark:bg-zinc-800",
                 selectedIndex === index
-                  ? "ring-2 ring-zinc-900 dark:ring-zinc-100"
-                  : "hover:opacity-75",
+                  ? "border-blue-500 shadow-md shadow-blue-200/50 dark:shadow-blue-900/30"
+                  : "border-transparent opacity-60 hover:opacity-100",
               )}
             >
               {image.asset?.url ? (
                 <Image
                   src={image.asset.url}
                   alt={`${productName} thumbnail ${index + 1}`}
-                  fill
-                  className="object-cover"
-                  sizes="100px"
+                  width={64}
+                  height={64}
+                  className="h-full w-full object-contain p-1"
+                  sizes="64px"
                 />
-              ) : (
-                <div className="flex h-full items-center justify-center text-xs text-zinc-400">
-                  N/A
-                </div>
-              )}
+              ) : null}
             </button>
           ))}
         </div>
