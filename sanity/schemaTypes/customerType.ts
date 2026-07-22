@@ -1,11 +1,18 @@
-import { UserIcon } from "@sanity/icons";
+import {
+  LayoutDashboard,
+  Package,
+  ShoppingCart,
+  Menu,
+  X,
+  ExternalLink,
+} from "lucide-react";
 import { defineField, defineType } from "sanity";
 
 export const customerType = defineType({
   name: "customer",
   title: "Customer",
   type: "document",
-  icon: UserIcon,
+  icon: LayoutDashboard,
   groups: [
     { name: "details", title: "Customer Details", default: true },
     { name: "stripe", title: "Stripe" },

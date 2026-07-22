@@ -1,11 +1,18 @@
-import { TagIcon } from "@sanity/icons";
+import {
+  LayoutDashboard,
+  Package,
+  ShoppingCart,
+  Menu,
+  X,
+  ExternalLink,
+} from "lucide-react";
 import { defineField, defineType } from "sanity";
 
 export const categoryType = defineType({
   name: "category",
   title: "Category",
   type: "document",
-  icon: TagIcon,
+  icon: LayoutDashboard,
   fields: [
     defineField({
       name: "title",

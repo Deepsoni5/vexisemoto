@@ -1,4 +1,11 @@
-import { PackageIcon } from "@sanity/icons";
+import {
+  LayoutDashboard,
+  Package,
+  ShoppingCart,
+  Menu,
+  X,
+  ExternalLink,
+} from "lucide-react";
 import { defineField, defineType } from "sanity";
 import { COLORS_SANITY_LIST } from "@/lib/constants/filters";
 
@@ -6,7 +13,7 @@ export const productType = defineType({
   name: "product",
   title: "Product",
   type: "document",
-  icon: PackageIcon,
+  icon: LayoutDashboard,
   groups: [
     { name: "details", title: "Details", default: true },
     { name: "media", title: "Media" },

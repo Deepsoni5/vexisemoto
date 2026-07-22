@@ -1,4 +1,11 @@
-import { BasketIcon } from "@sanity/icons";
+import {
+  LayoutDashboard,
+  Package,
+  ShoppingCart,
+  Menu,
+  X,
+  ExternalLink,
+} from "lucide-react";
 import { defineArrayMember, defineField, defineType } from "sanity";
 import { ORDER_STATUS_SANITY_LIST } from "@/lib/constants/orderStatus";
 
@@ -6,7 +13,7 @@ export const orderType = defineType({
   name: "order",
   title: "Order",
   type: "document",
-  icon: BasketIcon,
+  icon: LayoutDashboard,
   groups: [
     { name: "details", title: "Order Details", default: true },
     { name: "customer", title: "Customer" },
