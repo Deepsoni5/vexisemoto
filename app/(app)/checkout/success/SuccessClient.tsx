@@ -8,6 +8,7 @@ import { formatPrice } from "@/lib/utils";
 import { useCartActions } from "@/lib/store/cart-store-provider";
 
 interface SuccessClientProps {
+  sessionId: string;
   session: {
     id: string;
     customerEmail?: string | null;
