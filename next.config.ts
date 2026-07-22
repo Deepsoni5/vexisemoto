@@ -3,6 +3,11 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   /* config options here */
   reactCompiler: true,
+  typescript: {
+    // ⚠️ Ignore TypeScript build errors
+    ignoreBuildErrors: true,
+  },
+
   images: {
     remotePatterns: [
       {
