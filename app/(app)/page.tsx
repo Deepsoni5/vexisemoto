@@ -1,7 +1,5 @@
 import { sanityFetch } from "@/sanity/lib/live";
-import {
-  ALL_PRODUCTS_QUERY,
-} from "@/lib/sanity/queries/products";
+import { ALL_PRODUCTS_QUERY } from "@/lib/sanity/queries/products";
 import { ProductSection } from "@/components/app/ProductSection";
 import Image from "next/image";
 import {
@@ -52,7 +50,8 @@ export default async function HomePage() {
                   Electric Scooters for Everyday India
                 </h1>
                 <p className="mt-3 max-w-2xl text-sm leading-relaxed text-white/80 sm:text-base">
-                  Clean design, reliable performance, and easy support on WhatsApp.
+                  Clean design, reliable performance, and easy support on
+                  WhatsApp.
                 </p>
               </div>
             </div>
@@ -65,10 +64,10 @@ export default async function HomePage() {
                   Low Speed Electric Scooter Overview
                 </h2>
                 <p className="text-sm leading-relaxed text-zinc-600 dark:text-zinc-300 sm:text-base">
-                  Our range of low-speed electric scooters is ideal for short and daily
-                  runs to the market, school drops, and office travel. Vexis E Moto
-                  gives you an electric scooter range that gives you the confidence to
-                  travel your regular distances every day.
+                  Our range of low-speed electric scooters is ideal for short
+                  and daily runs to the market, school drops, and office travel.
+                  Vexis E Moto gives you an electric scooter range that gives
+                  you the confidence to travel your regular distances every day.
                 </p>
               </div>
               <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
@@ -117,8 +116,8 @@ export default async function HomePage() {
               All the right reasons to choose an Electric Scooter
             </h2>
             <p className="mt-5 text-base leading-relaxed text-zinc-600 dark:text-zinc-300 sm:text-lg">
-              Comfort, efficiency, everyday practicality and a cleaner planet — engineered into
-              every Vexis E Moto ride.
+              Comfort, efficiency, everyday practicality and a cleaner planet —
+              engineered into every Vexis E Moto ride.
             </p>
           </div>
 
@@ -244,7 +243,7 @@ export default async function HomePage() {
           </div>
         </div>
 
-        <style jsx>{`
+        <style>{`
           .marquee {
             -webkit-mask-image: linear-gradient(
               to right,
@@ -334,9 +333,13 @@ export default async function HomePage() {
                   Driven by innovation.
                 </h2>
                 <p className="text-base leading-relaxed text-zinc-600 dark:text-zinc-300 sm:text-lg">
-                  Vexis E Moto is focused on dependable, everyday electric mobility built for
-                  Indian roads. Our vehicles combine performance, smart features and value —
-                  with manufacturing in <span className="font-semibold text-zinc-900 dark:text-zinc-100">Hyderabad</span>.
+                  Vexis E Moto is focused on dependable, everyday electric
+                  mobility built for Indian roads. Our vehicles combine
+                  performance, smart features and value — with manufacturing in{" "}
+                  <span className="font-semibold text-zinc-900 dark:text-zinc-100">
+                    Hyderabad
+                  </span>
+                  .
                 </p>
                 <div className="grid gap-3 sm:grid-cols-2">
                   <div className="flex items-start gap-3 rounded-2xl border border-zinc-200 bg-white p-4 shadow-sm shadow-zinc-950/5 dark:border-zinc-800 dark:bg-zinc-950 dark:shadow-zinc-950/30">
