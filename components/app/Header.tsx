@@ -18,6 +18,7 @@ export function Header() {
     { href: "/#products", label: "Products" },
     { href: "/about", label: "About Us" },
     { href: "/dealership", label: "Join Dealership" },
+    { href: "/faq", label: "FAQ" },
     { href: "/contact", label: "Contact" },
   ] as const;
 
