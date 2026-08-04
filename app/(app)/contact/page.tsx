@@ -44,7 +44,7 @@ export default function ContactPage() {
                       +91 8977115573
                     </p>
                     <p className="font-semibold text-zinc-900 dark:text-zinc-100">
-                      +91 9403890097
+                      +91 9676962277
                     </p>
                   </div>
                 </a>

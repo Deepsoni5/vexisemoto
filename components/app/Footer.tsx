@@ -128,7 +128,7 @@ export function Footer() {
                   className="flex items-start gap-2 transition-colors hover:text-white"
                 >
                   <Phone className="mt-0.5 h-4 w-4 shrink-0 text-blue-400" />
-                  +91 9403890097
+                  +91 9676962277
                 </a>
               </li>
               <li className="flex items-start gap-2">
