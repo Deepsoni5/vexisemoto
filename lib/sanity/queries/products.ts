@@ -13,6 +13,7 @@ const PRODUCT_FILTER_CONDITIONS = `
   && ($maxPrice == 0 || price <= $maxPrice)
   && ($searchQuery == "" || name match $searchQuery + "*" || description match $searchQuery + "*")
   && ($inStock == false || stock > 0)
+  && ($categorySlug == "" || category->slug.current == $categorySlug)
 `;
 
 /** Projection for filtered product lists (includes multiple images for hover) */
@@ -31,7 +32,12 @@ const FILTERED_PRODUCT_PROJECTION = `{
   color,
   rangeKm,
   batteryType,
-  stock
+  stock,
+  "category": category->{
+    _id,
+    title,
+    "slug": slug.current
+  }
 }`;
 
 /** Scoring for relevance-based search */
@@ -68,7 +74,12 @@ export const ALL_PRODUCTS_QUERY = defineQuery(`*[
   rangeKm,
   batteryType,
   stock,
-  featured
+  featured,
+  "category": category->{
+    _id,
+    title,
+    "slug": slug.current
+  }
 }`);
 
 /**
@@ -120,7 +131,12 @@ export const PRODUCT_BY_SLUG_QUERY = defineQuery(`*[
   rangeKm,
   batteryType,
   stock,
-  featured
+  featured,
+  "category": category->{
+    _id,
+    title,
+    "slug": slug.current
+  }
 }`);
 
 // ============================================
@@ -289,5 +305,47 @@ export const AI_SEARCH_PRODUCTS_QUERY = defineQuery(`*[
   rangeKm,
   batteryType,
   stock,
-  featured
+  featured,
+  "category": category->{
+    _id,
+    title,
+    "slug": slug.current
+  }
+}`);
+
+// ============================================
+// Products by Category (Home Page Filter)
+// ============================================
+
+/**
+ * Get all products filtered by category slug
+ * Used on home page when a category is selected
+ */
+export const PRODUCTS_BY_CATEGORY_QUERY = defineQuery(`*[
+  _type == "product"
+  && category->slug.current == $categorySlug
+] | order(name asc) {
+  _id,
+  name,
+  "slug": slug.current,
+  description,
+  price,
+  "images": images[]{
+    _key,
+    asset->{
+      _id,
+      url
+    },
+    hotspot
+  },
+  color,
+  rangeKm,
+  batteryType,
+  stock,
+  featured,
+  "category": category->{
+    _id,
+    title,
+    "slug": slug.current
+  }
 }`);

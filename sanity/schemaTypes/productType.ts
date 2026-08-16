@@ -71,6 +71,14 @@ export const productType = defineType({
       description: "Battery type (e.g., Lithium-ion)",
     }),
     defineField({
+      name: "category",
+      type: "reference",
+      to: [{ type: "category" }],
+      group: "details",
+      description: "Product category",
+      validation: (rule) => [rule.required().error("Category is required")],
+    }),
+    defineField({
       name: "color",
       type: "string",
       group: "details",

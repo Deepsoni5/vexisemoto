@@ -1,6 +1,12 @@
 import { sanityFetch } from "@/sanity/lib/live";
-import { ALL_PRODUCTS_QUERY } from "@/lib/sanity/queries/products";
+import {
+  ALL_PRODUCTS_QUERY,
+  PRODUCTS_BY_CATEGORY_QUERY,
+} from "@/lib/sanity/queries/products";
+import { ALL_CATEGORIES_QUERY } from "@/lib/sanity/queries/categories";
 import { ProductSection } from "@/components/app/ProductSection";
+import { CategoryTiles } from "@/components/app/CategoryTiles";
+import { CategoryDropdown } from "@/components/app/CategoryDropdown";
 import Image from "next/image";
 import {
   ArrowRight,
@@ -15,8 +21,24 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
-export default async function HomePage() {
-  const { data: products } = await sanityFetch({ query: ALL_PRODUCTS_QUERY });
+export default async function HomePage({
+  searchParams,
+}: {
+  searchParams: Promise<{ category?: string }>;
+}) {
+  const { category: activeCategory } = await searchParams;
+
+  const [{ data: allProducts }, { data: categories }, { data: categoryProducts }] =
+    await Promise.all([
+      activeCategory ? Promise.resolve({ data: [] }) : sanityFetch({ query: ALL_PRODUCTS_QUERY }),
+      sanityFetch({ query: ALL_CATEGORIES_QUERY }),
+      activeCategory
+        ? sanityFetch({ query: PRODUCTS_BY_CATEGORY_QUERY, params: { categorySlug: activeCategory } })
+        : Promise.resolve({ data: [] }),
+    ]);
+
+  const products = activeCategory ? categoryProducts : allProducts;
+
   const whatsappNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "";
   const aboutMessage = encodeURIComponent(
     "Hi! I want to know more about Vexis E Moto.",
@@ -82,10 +104,39 @@ export default async function HomePage() {
       {/* Products */}
       <section id="products" className="py-10 sm:py-14">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <h2 className="mb-6 text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100 sm:text-3xl">
+          {/* Section heading */}
+          <h2 className="mb-4 text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100 sm:text-3xl">
             Shop All Products
           </h2>
-          <ProductSection products={products} />
+
+          {/* Category selector — mobile: dropdown, desktop: scrollable tiles */}
+          {categories.length > 0 && (
+            <div className="mb-6">
+              {/* Mobile dropdown (client component for onChange) */}
+              <CategoryDropdown
+                categories={categories}
+                activeCategory={activeCategory}
+              />
+
+              {/* Desktop scrollable tiles */}
+              <div className="hidden sm:block -mx-4 sm:-mx-6 lg:-mx-8">
+                <CategoryTiles
+                  categories={categories}
+                  activeCategory={activeCategory}
+                />
+              </div>
+            </div>
+          )}
+
+          <ProductSection
+            products={products}
+            activeCategory={activeCategory}
+            categoryTitle={
+              activeCategory
+                ? (categories.find((c) => c.slug === activeCategory)?.title ?? undefined)
+                : undefined
+            }
+          />
         </div>
       </section>
 
