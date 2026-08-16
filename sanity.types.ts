@@ -146,6 +146,63 @@ export type Category = {
   };
 };
 
+export type Blog = {
+  _id: string;
+  _type: "blog";
+  _createdAt: string;
+  _updatedAt: string;
+  _rev: string;
+  title?: string;
+  slug?: Slug;
+  excerpt?: string;
+  coverImage?: {
+    asset?: {
+      _ref: string;
+      _type: "reference";
+      _weak?: boolean;
+      [internalGroqTypeReferenceTo]?: "sanity.imageAsset";
+    };
+    media?: unknown;
+    hotspot?: SanityImageHotspot;
+    crop?: SanityImageCrop;
+    _type: "image";
+  };
+  publishedAt?: string;
+  body?: Array<{
+    children?: Array<{
+      marks?: Array<string>;
+      text?: string;
+      _type: "span";
+      _key: string;
+    }>;
+    style?: "normal" | "h1" | "h2" | "h3" | "h4" | "blockquote";
+    listItem?: "bullet" | "number";
+    markDefs?: Array<{
+      href?: string;
+      blank?: boolean;
+      _type: "link";
+      _key: string;
+    }>;
+    level?: number;
+    _type: "block";
+    _key: string;
+  } | {
+    asset?: {
+      _ref: string;
+      _type: "reference";
+      _weak?: boolean;
+      [internalGroqTypeReferenceTo]?: "sanity.imageAsset";
+    };
+    media?: unknown;
+    hotspot?: SanityImageHotspot;
+    crop?: SanityImageCrop;
+    alt?: string;
+    caption?: string;
+    _type: "image";
+    _key: string;
+  }>;
+};
+
 export type SanityImagePaletteSwatch = {
   _type: "sanity.imagePaletteSwatch";
   background?: string;
@@ -242,8 +299,92 @@ export type Geopoint = {
   alt?: number;
 };
 
-export type AllSanitySchemaTypes = Order | Product | SanityImageCrop | SanityImageHotspot | Slug | Customer | Category | SanityImagePaletteSwatch | SanityImagePalette | SanityImageDimensions | SanityImageMetadata | SanityFileAsset | SanityAssetSourceData | SanityImageAsset | Geopoint;
+export type AllSanitySchemaTypes = Order | Product | SanityImageCrop | SanityImageHotspot | Slug | Customer | Category | Blog | SanityImagePaletteSwatch | SanityImagePalette | SanityImageDimensions | SanityImageMetadata | SanityFileAsset | SanityAssetSourceData | SanityImageAsset | Geopoint;
 export declare const internalGroqTypeReferenceTo: unique symbol;
+// Source: ./lib/sanity/queries/blogs.ts
+// Variable: ALL_BLOGS_QUERY
+// Query: *[_type == "blog"] | order(publishedAt desc) {  _id,  title,  "slug": slug.current,  excerpt,  publishedAt,  "coverImage": coverImage{    asset->{      _id,      url    },    hotspot,    alt  }}
+export type ALL_BLOGS_QUERYResult = Array<{
+  _id: string;
+  title: string | null;
+  slug: string | null;
+  excerpt: string | null;
+  publishedAt: string | null;
+  coverImage: {
+    asset: {
+      _id: string;
+      url: string | null;
+    } | null;
+    hotspot: SanityImageHotspot | null;
+    alt: null;
+  } | null;
+}>;
+// Variable: LATEST_BLOGS_QUERY
+// Query: *[_type == "blog"] | order(publishedAt desc) [0...3] {  _id,  title,  "slug": slug.current,  excerpt,  publishedAt,  "coverImage": coverImage{    asset->{      _id,      url    },    hotspot,    alt  }}
+export type LATEST_BLOGS_QUERYResult = Array<{
+  _id: string;
+  title: string | null;
+  slug: string | null;
+  excerpt: string | null;
+  publishedAt: string | null;
+  coverImage: {
+    asset: {
+      _id: string;
+      url: string | null;
+    } | null;
+    hotspot: SanityImageHotspot | null;
+    alt: null;
+  } | null;
+}>;
+// Variable: BLOG_BY_SLUG_QUERY
+// Query: *[  _type == "blog"  && slug.current == $slug][0] {  _id,  title,  "slug": slug.current,  excerpt,  publishedAt,  "coverImage": coverImage{    asset->{      _id,      url    },    hotspot,    alt  },  body[]{    ...,    _type == "image" => {      ...,      asset->{        _id,        url      }    }  }}
+export type BLOG_BY_SLUG_QUERYResult = {
+  _id: string;
+  title: string | null;
+  slug: string | null;
+  excerpt: string | null;
+  publishedAt: string | null;
+  coverImage: {
+    asset: {
+      _id: string;
+      url: string | null;
+    } | null;
+    hotspot: SanityImageHotspot | null;
+    alt: null;
+  } | null;
+  body: Array<{
+    children?: Array<{
+      marks?: Array<string>;
+      text?: string;
+      _type: "span";
+      _key: string;
+    }>;
+    style?: "blockquote" | "h1" | "h2" | "h3" | "h4" | "normal";
+    listItem?: "bullet" | "number";
+    markDefs?: Array<{
+      href?: string;
+      blank?: boolean;
+      _type: "link";
+      _key: string;
+    }>;
+    level?: number;
+    _type: "block";
+    _key: string;
+  } | {
+    asset: {
+      _id: string;
+      url: string | null;
+    } | null;
+    media?: unknown;
+    hotspot?: SanityImageHotspot;
+    crop?: SanityImageCrop;
+    alt?: string;
+    caption?: string;
+    _type: "image";
+    _key: string;
+  }> | null;
+} | null;
+
 // Source: ./lib/sanity/queries/categories.ts
 // Variable: ALL_CATEGORIES_QUERY
 // Query: *[  _type == "category"] | order(title asc) {  _id,  title,  "slug": slug.current,  "image": image{    asset->{      _id,      url    },    hotspot  }}
@@ -720,6 +861,9 @@ export type REVENUE_BY_PERIOD_QUERYResult = {
 import "@sanity/client";
 declare module "@sanity/client" {
   interface SanityQueries {
+    "*[_type == \"blog\"] | order(publishedAt desc) {\n  _id,\n  title,\n  \"slug\": slug.current,\n  excerpt,\n  publishedAt,\n  \"coverImage\": coverImage{\n    asset->{\n      _id,\n      url\n    },\n    hotspot,\n    alt\n  }\n}": ALL_BLOGS_QUERYResult;
+    "*[_type == \"blog\"] | order(publishedAt desc) [0...3] {\n  _id,\n  title,\n  \"slug\": slug.current,\n  excerpt,\n  publishedAt,\n  \"coverImage\": coverImage{\n    asset->{\n      _id,\n      url\n    },\n    hotspot,\n    alt\n  }\n}": LATEST_BLOGS_QUERYResult;
+    "*[\n  _type == \"blog\"\n  && slug.current == $slug\n][0] {\n  _id,\n  title,\n  \"slug\": slug.current,\n  excerpt,\n  publishedAt,\n  \"coverImage\": coverImage{\n    asset->{\n      _id,\n      url\n    },\n    hotspot,\n    alt\n  },\n  body[]{\n    ...,\n    _type == \"image\" => {\n      ...,\n      asset->{\n        _id,\n        url\n      }\n    }\n  }\n}": BLOG_BY_SLUG_QUERYResult;
     "*[\n  _type == \"category\"\n] | order(title asc) {\n  _id,\n  title,\n  \"slug\": slug.current,\n  \"image\": image{\n    asset->{\n      _id,\n      url\n    },\n    hotspot\n  }\n}": ALL_CATEGORIES_QUERYResult;
     "*[\n  _type == \"category\"\n  && slug.current == $slug\n][0] {\n  _id,\n  title,\n  \"slug\": slug.current,\n  \"image\": image{\n    asset->{\n      _id,\n      url\n    },\n    hotspot\n  }\n}": CATEGORY_BY_SLUG_QUERYResult;
     "*[\n  _type == \"customer\"\n  && email == $email\n][0]{\n  _id,\n  email,\n  name,\n  clerkUserId,\n  stripeCustomerId,\n  createdAt\n}": CUSTOMER_BY_EMAIL_QUERYResult;

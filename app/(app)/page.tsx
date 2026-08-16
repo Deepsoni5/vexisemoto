@@ -4,10 +4,12 @@ import {
   PRODUCTS_BY_CATEGORY_QUERY,
 } from "@/lib/sanity/queries/products";
 import { ALL_CATEGORIES_QUERY } from "@/lib/sanity/queries/categories";
+import { LATEST_BLOGS_QUERY } from "@/lib/sanity/queries/blogs";
 import { ProductSection } from "@/components/app/ProductSection";
 import { CategoryTiles } from "@/components/app/CategoryTiles";
 import { CategoryDropdown } from "@/components/app/CategoryDropdown";
 import Image from "next/image";
+import Link from "next/link";
 import {
   ArrowRight,
   BatteryCharging,
@@ -18,6 +20,8 @@ import {
   Factory,
   Phone,
   MessageSquare,
+  BookOpen,
+  CalendarDays,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
@@ -28,13 +32,14 @@ export default async function HomePage({
 }) {
   const { category: activeCategory } = await searchParams;
 
-  const [{ data: allProducts }, { data: categories }, { data: categoryProducts }] =
+  const [{ data: allProducts }, { data: categories }, { data: categoryProducts }, { data: latestBlogs }] =
     await Promise.all([
       sanityFetch({ query: ALL_PRODUCTS_QUERY }),
       sanityFetch({ query: ALL_CATEGORIES_QUERY }),
       activeCategory
         ? sanityFetch({ query: PRODUCTS_BY_CATEGORY_QUERY, params: { categorySlug: activeCategory } })
         : Promise.resolve({ data: [] }),
+      sanityFetch({ query: LATEST_BLOGS_QUERY }),
     ]);
 
   const products = activeCategory ? categoryProducts : allProducts;
@@ -796,6 +801,102 @@ export default async function HomePage({
           </div>
         </div>
       </section>
+
+      {/* Latest Blog Posts */}
+      {latestBlogs.length > 0 && (
+        <section className="bg-white py-14 dark:bg-zinc-950 sm:py-20">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            {/* Header */}
+            <div className="flex items-end justify-between gap-4 mb-10">
+              <div>
+                <p className="text-xs font-bold uppercase tracking-widest text-blue-600 dark:text-blue-400">
+                  From the Blog
+                </p>
+                <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-zinc-900 dark:text-zinc-100 sm:text-4xl">
+                  Latest Posts
+                </h2>
+              </div>
+              <Link
+                href="/blog"
+                className="hidden sm:inline-flex items-center gap-1.5 rounded-xl border border-zinc-200 bg-white px-4 py-2.5 text-sm font-semibold text-zinc-700 shadow-sm transition-all hover:bg-zinc-50 hover:shadow-md dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:bg-zinc-800"
+              >
+                <BookOpen className="h-4 w-4" />
+                All Posts
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+            </div>
+
+            {/* Cards */}
+            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {latestBlogs.map((blog) => {
+                const imageUrl = blog.coverImage?.asset?.url;
+                const publishDate = blog.publishedAt
+                  ? new Date(blog.publishedAt).toLocaleDateString("en-IN", {
+                      day: "numeric",
+                      month: "short",
+                      year: "numeric",
+                    })
+                  : null;
+                return (
+                  <Link
+                    key={blog._id}
+                    href={`/blog/${blog.slug}`}
+                    className="group flex flex-col overflow-hidden rounded-2xl border border-zinc-200 bg-zinc-50 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg dark:border-zinc-800 dark:bg-zinc-900"
+                  >
+                    {/* Cover */}
+                    <div className="relative h-44 w-full overflow-hidden bg-zinc-200 dark:bg-zinc-800">
+                      {imageUrl ? (
+                        <Image
+                          src={imageUrl}
+                          alt={blog.coverImage?.alt ?? blog.title ?? "Blog post"}
+                          fill
+                          className="object-cover transition-transform duration-500 group-hover:scale-105"
+                          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                        />
+                      ) : (
+                        <div className="absolute inset-0 bg-gradient-to-br from-blue-500 to-indigo-600" />
+                      )}
+                    </div>
+                    {/* Body */}
+                    <div className="flex flex-1 flex-col p-5">
+                      {publishDate && (
+                        <div className="mb-2 flex items-center gap-1.5 text-xs text-zinc-400 dark:text-zinc-500">
+                          <CalendarDays className="h-3.5 w-3.5" />
+                          {publishDate}
+                        </div>
+                      )}
+                      <h3 className="line-clamp-2 text-base font-bold leading-snug text-zinc-900 group-hover:text-blue-600 dark:text-zinc-100 dark:group-hover:text-blue-400">
+                        {blog.title}
+                      </h3>
+                      {blog.excerpt && (
+                        <p className="mt-2 line-clamp-2 flex-1 text-sm leading-relaxed text-zinc-500 dark:text-zinc-400">
+                          {blog.excerpt}
+                        </p>
+                      )}
+                      <div className="mt-4 flex items-center gap-1 text-sm font-semibold text-blue-600 dark:text-blue-400">
+                        Read more
+                        <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
+                      </div>
+                    </div>
+                  </Link>
+                );
+              })}
+            </div>
+
+            {/* Show More — visible on mobile too */}
+            <div className="mt-10 flex justify-center">
+              <Link
+                href="/blog"
+                className="inline-flex items-center gap-2 rounded-2xl bg-gradient-to-r from-blue-600 to-indigo-600 px-7 py-3.5 text-sm font-bold text-white shadow-lg shadow-blue-300/30 transition-all hover:from-blue-700 hover:to-indigo-700 hover:shadow-xl dark:shadow-blue-900/30"
+              >
+                <BookOpen className="h-4 w-4" />
+                See All Posts
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+            </div>
+          </div>
+        </section>
+      )}
     </div>
   );
 }
