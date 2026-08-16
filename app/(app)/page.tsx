@@ -301,6 +301,167 @@ export default async function HomePage({
         </div>
       </section>
 
+      {/* How It Works */}
+      <section className="bg-white py-20 dark:bg-zinc-950">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          {/* Header */}
+          <div className="mx-auto max-w-2xl text-center mb-16">
+            <p className="text-xs font-bold uppercase tracking-widest text-blue-600 dark:text-blue-400">
+              Simple Process
+            </p>
+            <h2 className="mt-3 text-4xl font-extrabold tracking-tight text-zinc-900 dark:text-zinc-100 sm:text-5xl">
+              How It Works
+            </h2>
+            <p className="mt-4 text-base leading-relaxed text-zinc-500 dark:text-zinc-400">
+              From decision to delivery in four easy steps. No paperwork drama.
+              No insurance maze. No dealer pressure. Just a WhatsApp chat away
+              from owning your Vexis E Moto.
+            </p>
+          </div>
+
+          {/* Steps */}
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {/* Step 01 */}
+            <div className="relative rounded-3xl border border-zinc-100 bg-zinc-50 p-8 dark:border-zinc-800 dark:bg-zinc-900">
+              <span className="text-6xl font-black text-zinc-100 dark:text-zinc-800 select-none">
+                01
+              </span>
+              <div className="mt-3">
+                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-blue-600 shadow-lg shadow-blue-200/50 dark:shadow-blue-900/30">
+                  <svg
+                    className="h-6 w-6 text-white"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    strokeWidth={2}
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"
+                    />
+                  </svg>
+                </div>
+                <h3 className="mt-4 text-xl font-extrabold text-zinc-900 dark:text-zinc-100">
+                  Pick Your Model
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-zinc-500 dark:text-zinc-400">
+                  8 options. From Race at{" "}
+                  <span className="font-bold text-zinc-700 dark:text-zinc-300">
+                    &#8377;44,444
+                  </span>{" "}
+                  to Supreme at{" "}
+                  <span className="font-bold text-zinc-700 dark:text-zinc-300">
+                    &#8377;75K
+                  </span>{" "}
+                  — one for every rider.
+                </p>
+              </div>
+            </div>
+
+            {/* Step 02 */}
+            <div className="relative rounded-3xl border border-zinc-100 bg-zinc-50 p-8 dark:border-zinc-800 dark:bg-zinc-900">
+              <span className="text-6xl font-black text-zinc-100 dark:text-zinc-800 select-none">
+                02
+              </span>
+              <div className="mt-3">
+                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-indigo-600 shadow-lg shadow-indigo-200/50 dark:shadow-indigo-900/30">
+                  <svg
+                    className="h-6 w-6 text-white"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    strokeWidth={2}
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      d="M13 10V3L4 14h7v7l9-11h-7z"
+                    />
+                  </svg>
+                </div>
+                <h3 className="mt-4 text-xl font-extrabold text-zinc-900 dark:text-zinc-100">
+                  Customize Battery
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-zinc-500 dark:text-zinc-400">
+                  Tell us your daily range. We fit the right battery — not more,
+                  not less.
+                </p>
+              </div>
+            </div>
+
+            {/* Step 03 — highlighted */}
+            <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-blue-600 via-blue-700 to-indigo-700 p-8 shadow-xl shadow-blue-300/30 dark:shadow-blue-900/40">
+              <div className="absolute -right-6 -top-6 h-32 w-32 rounded-full bg-white/10" />
+              <span className="text-6xl font-black text-white/20 select-none">
+                03
+              </span>
+              <div className="mt-3 relative">
+                <div className="mb-3 inline-flex items-center gap-1.5 rounded-full bg-white/20 px-3 py-1 text-xs font-bold text-white">
+                  &#9733; MOST POPULAR
+                </div>
+                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white/20">
+                  <svg
+                    className="h-6 w-6 text-white"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    strokeWidth={2}
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"
+                    />
+                  </svg>
+                </div>
+                <h3 className="mt-4 text-xl font-extrabold text-white">
+                  Connect on WhatsApp
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-blue-100">
+                  Chat for pricing, dealer info, and your free test ride. No
+                  call centre. Real people.
+                </p>
+              </div>
+            </div>
+
+            {/* Step 04 */}
+            <div className="relative rounded-3xl border border-zinc-100 bg-zinc-50 p-8 dark:border-zinc-800 dark:bg-zinc-900">
+              <span className="text-6xl font-black text-zinc-100 dark:text-zinc-800 select-none">
+                04
+              </span>
+              <div className="mt-3">
+                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-600 shadow-lg shadow-emerald-200/50 dark:shadow-emerald-900/30">
+                  <svg
+                    className="h-6 w-6 text-white"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    strokeWidth={2}
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      d="M5 13l4 4L19 7"
+                    />
+                  </svg>
+                </div>
+                <h3 className="mt-4 text-xl font-extrabold text-zinc-900 dark:text-zinc-100">
+                  Buy + Ride
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-zinc-500 dark:text-zinc-400">
+                  Take it home. Ride it for years. Save{" "}
+                  <span className="font-bold text-emerald-600 dark:text-emerald-400">
+                    &#8377;20K+
+                  </span>{" "}
+                  every year on petrol.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Why section */}
       <section className="bg-zinc-50 py-14 dark:bg-zinc-900 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
