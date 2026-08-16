@@ -30,7 +30,7 @@ export default async function HomePage({
 
   const [{ data: allProducts }, { data: categories }, { data: categoryProducts }] =
     await Promise.all([
-      activeCategory ? Promise.resolve({ data: [] }) : sanityFetch({ query: ALL_PRODUCTS_QUERY }),
+      sanityFetch({ query: ALL_PRODUCTS_QUERY }),
       sanityFetch({ query: ALL_CATEGORIES_QUERY }),
       activeCategory
         ? sanityFetch({ query: PRODUCTS_BY_CATEGORY_QUERY, params: { categorySlug: activeCategory } })
@@ -38,6 +38,14 @@ export default async function HomePage({
     ]);
 
   const products = activeCategory ? categoryProducts : allProducts;
+
+  // Build a count map: categorySlug -> count, and total count
+  const totalCount = allProducts.length;
+  const countMap: Record<string, number> = {};
+  for (const p of allProducts) {
+    const slug = p.category?.slug;
+    if (slug) countMap[slug] = (countMap[slug] ?? 0) + 1;
+  }
 
   const whatsappNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "";
   const aboutMessage = encodeURIComponent(
@@ -119,10 +127,12 @@ export default async function HomePage({
               />
 
               {/* Desktop scrollable tiles */}
-              <div className="hidden sm:block -mx-4 sm:-mx-6 lg:-mx-8">
+              <div className="hidden sm:block">
                 <CategoryTiles
                   categories={categories}
                   activeCategory={activeCategory}
+                  countMap={countMap}
+                  totalCount={totalCount}
                 />
               </div>
             </div>

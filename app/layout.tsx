@@ -118,6 +118,9 @@ export const metadata: Metadata = {
   },
 
   category: "Automotive",
+  other: {
+    "facebook-domain-verification": "y6yrfdx9a2i8zu8fml6v9nxev1t2bb",
+  },
 };
 
 export default function RootLayout({

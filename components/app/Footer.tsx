@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Phone, MapPin } from "lucide-react";
+import { Phone, MapPin, Building2 } from "lucide-react";
 
 function FacebookIcon() {
   return (
@@ -49,7 +49,7 @@ export function Footer() {
             </p>
             <div className="mt-6 flex gap-3">
               <a
-                href="https://facebook.com"
+                href="https://www.facebook.com/profile.php?id=61591727654374"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Facebook"
@@ -58,7 +58,7 @@ export function Footer() {
                 <FacebookIcon />
               </a>
               <a
-                href="https://instagram.com"
+                href="https://www.instagram.com/vexisemoto/"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Instagram"
@@ -66,6 +66,15 @@ export function Footer() {
               >
                 <InstagramIcon />
               </a>
+              <a
+  href="https://jsdl.in/DT-28QKNZLYREE"
+  target="_blank"
+  rel="noopener noreferrer"
+  aria-label="Justdial"
+  className="flex h-10 w-10 items-center justify-center rounded-xl bg-zinc-800 text-zinc-400 transition-all hover:bg-red-600 hover:text-white"
+>
+  <Building2 />
+</a>
             </div>
           </div>
 

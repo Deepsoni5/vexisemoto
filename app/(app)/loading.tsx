@@ -14,7 +14,7 @@ export default function HomeLoading() {
         </div>
 
         {/* Category Tiles */}
-        <div className="mt-6">
+        <div className="mt-4 px-4 sm:px-6 lg:px-8">
           <CategoryTilesSkeleton />
         </div>
       </div>

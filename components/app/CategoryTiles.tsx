@@ -1,105 +1,78 @@
 "use client";
 
 import Link from "next/link";
-import Image from "next/image";
-import { Grid2x2 } from "lucide-react";
 import type { ALL_CATEGORIES_QUERYResult } from "@/sanity.types";
 
 interface CategoryTilesProps {
   categories: ALL_CATEGORIES_QUERYResult;
   activeCategory?: string;
+  countMap?: Record<string, number>;
+  totalCount?: number;
 }
 
 export function CategoryTiles({
   categories,
   activeCategory,
+  countMap = {},
+  totalCount = 0,
 }: CategoryTilesProps) {
+  const isAllActive = !activeCategory;
+
   return (
-    <div className="relative">
-      {/* Horizontal scrolling container - full width with edge padding */}
-      <div className="flex gap-4 overflow-x-auto  py-4 pl-8 pr-4 sm:pl-12 sm:pr-6 lg:pl-10 lg:pr-8 scrollbar-hide">
-        {/* All Products tile */}
-        <Link
-          href="/"
-          className={`group relative flex-shrink-0 overflow-hidden rounded-xl transition-all duration-300 ${
-            !activeCategory
-              ? "ring-2 ring-amber-500 ring-offset-2 dark:ring-offset-zinc-900"
-              : "hover:ring-2 hover:ring-zinc-300 hover:ring-offset-2 dark:hover:ring-zinc-600 dark:hover:ring-offset-zinc-900"
-          }`}
-        >
-          <div className="relative h-32 w-56 sm:h-56 sm:w-80">
-            {/* Gradient background */}
-            <div className="absolute inset-0 bg-gradient-to-br from-zinc-800 to-zinc-900 dark:from-zinc-700 dark:to-zinc-800" />
+    <div className="flex flex-wrap gap-2 py-2">
+      {/* All pill */}
+      <Link
+        href="/#products"
+        className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-semibold transition-all duration-150 ${
+          isAllActive
+            ? "border-zinc-900 bg-zinc-900 text-white dark:border-zinc-100 dark:bg-zinc-100 dark:text-zinc-900"
+            : "border-zinc-200 bg-white text-zinc-700 hover:border-zinc-300 hover:bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-300 dark:hover:border-zinc-600"
+        }`}
+      >
+        All
+        {totalCount > 0 && (
+          <span
+            className={`rounded-full px-1.5 py-0.5 text-xs font-bold tabular-nums ${
+              isAllActive
+                ? "bg-amber-500 text-white"
+                : "bg-zinc-100 text-zinc-500 dark:bg-zinc-700 dark:text-zinc-400"
+            }`}
+          >
+            {totalCount}
+          </span>
+        )}
+      </Link>
 
-            {/* Icon */}
-            <div className="absolute inset-0 flex items-center justify-center">
-              <Grid2x2 className="h-12 w-12 text-white/60 transition-transform duration-300 group-hover:scale-110" />
-            </div>
+      {/* Category pills */}
+      {categories.map((category) => {
+        const isActive = activeCategory === category.slug;
+        const count = category.slug ? (countMap[category.slug] ?? 0) : 0;
 
-            {/* Dark overlay for text */}
-            <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
-
-            {/* Category name */}
-            <div className="absolute inset-x-0 bottom-0 p-4">
-              <span className="text-base font-semibold text-white drop-shadow-md">
-                All Products
+        return (
+          <Link
+            key={category._id}
+            href={`/?category=${category.slug}#products`}
+            className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-semibold transition-all duration-150 ${
+              isActive
+                ? "border-zinc-900 bg-zinc-900 text-white dark:border-zinc-100 dark:bg-zinc-100 dark:text-zinc-900"
+                : "border-zinc-200 bg-white text-zinc-700 hover:border-zinc-300 hover:bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-300 dark:hover:border-zinc-600"
+            }`}
+          >
+            {category.title}
+            {count > 0 && (
+              <span
+                className={`rounded-full px-1.5 py-0.5 text-xs font-bold tabular-nums ${
+                  isActive
+                    ? "bg-amber-500 text-white"
+                    : "bg-zinc-100 text-zinc-500 dark:bg-zinc-700 dark:text-zinc-400"
+                }`}
+              >
+                {count}
               </span>
-            </div>
-          </div>
-        </Link>
-
-        {/* Category tiles */}
-        {categories.map((category) => {
-          const isActive = activeCategory === category.slug;
-          const imageUrl = category.image?.asset?.url;
-
-          return (
-            <Link
-              key={category._id}
-              href={`/?category=${category.slug}`}
-              className={`group relative flex-shrink-0 overflow-hidden rounded-xl transition-all duration-300 ${
-                isActive
-                  ? "ring-2 ring-amber-500 ring-offset-2 dark:ring-offset-zinc-900"
-                  : "hover:ring-2 hover:ring-zinc-300 hover:ring-offset-2 dark:hover:ring-zinc-600 dark:hover:ring-offset-zinc-900"
-              }`}
-            >
-              <div className="relative h-32 w-56 sm:h-56 sm:w-80">
-                {/* Background image or gradient fallback */}
-                {imageUrl ? (
-                  <Image
-                    src={imageUrl}
-                    alt={category.title ?? "Category"}
-                    fill
-                    className="object-cover transition-transform duration-500 group-hover:scale-110"
-                  />
-                ) : (
-                  <div className="absolute inset-0 bg-gradient-to-br from-amber-500 to-orange-600" />
-                )}
-
-                {/* Dark overlay for text readability */}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent transition-opacity duration-300 group-hover:from-black/80" />
-
-                {/* Category name */}
-                <div className="absolute inset-x-0 bottom-0 p-4">
-                  <span className="text-base font-semibold text-white drop-shadow-md">
-                    {category.title}
-                  </span>
-                </div>
-
-                {/* Active indicator */}
-                {isActive && (
-                  <div className="absolute top-2 right-2">
-                    <span className="flex h-2 w-2">
-                      <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-amber-400 opacity-75" />
-                      <span className="relative inline-flex h-2 w-2 rounded-full bg-amber-500" />
-                    </span>
-                  </div>
-                )}
-              </div>
-            </Link>
-          );
-        })}
-      </div>
+            )}
+          </Link>
+        );
+      })}
     </div>
   );
 }
